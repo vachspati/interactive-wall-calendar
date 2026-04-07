@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🗓️ Interactive Wall Calendar Component
 
-## Getting Started
+A beautifully crafted, interactive wall calendar built with **Next.js** and **vanilla CSS**. Inspired by physical wall calendars with a modern digital twist — featuring date range selection, integrated notes, seasonal hero images, dark mode, and responsive design.
 
-First, run the development server:
+## ✨ Features
+
+### Core
+- **Wall Calendar Aesthetic** — Hero image section with diagonal SVG wave separator and spiral binding, mimicking a real physical wall calendar
+- **Day Range Selector** — Click to select start/end dates with clear visual states (start, end, in-range highlighting)
+- **Integrated Notes** — Add notes linked to selected date ranges or as general month memos. Notes persist via `localStorage`
+- **Fully Responsive** — Desktop shows side-by-side notes + grid layout; mobile gracefully stacks vertically
+
+### Creative Extras
+- **🌙 Dark/Light Theme Toggle** — Smooth theme switching with full dark mode support
+- **🎨 Seasonal Hero Images** — AI-generated landscape images change with the season (winter/spring/summer/autumn)
+- **📅 Page Flip Animation** — Calendar grid flips when navigating months
+- **🎉 Holiday Markers** — Built-in holiday indicators with hover tooltips
+- **📝 Note Indicators** — Blue dots on dates that have linked notes
+- **🔄 localStorage Persistence** — Notes and theme preference saved across sessions
+- **🌊 Diagonal Wave Separator** — SVG wave between hero and grid, inspired by the reference design
+- **⭕ Spiral Binding** — Decorative spiral rings between sections
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm
+
+### Installation
 
 ```bash
+# Clone the repo
+git clone https://github.com/your-username/interactive-calendar.git
+cd interactive-calendar
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 🏗️ Architecture
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── layout.js        # Root layout with SEO metadata
+│   ├── page.js          # Main page — state management hub
+│   └── globals.css      # Complete design system
+└── components/
+    ├── CalendarHero.js   # Hero image with navigation
+    ├── CalendarGrid.js   # Date grid with range selection
+    ├── NotesPanel.js     # Notes CRUD panel
+    └── SpiralBinding.js  # Decorative spiral effect
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Design Decisions
+- **Vanilla CSS over CSS-in-JS** — Chosen for performance, zero runtime overhead, and easy theming via CSS custom properties
+- **CSS Custom Properties** — All colors, shadows, and transitions are tokenized for easy theme switching
+- **Component Architecture** — Each component is focused and reusable with clear prop interfaces
+- **Client-side Persistence** — `localStorage` for notes and theme (no backend needed per requirements)
+- **Monday-first Calendar** — Grid starts on Monday following the reference design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎨 Tech Stack
+- **Next.js 16** — React framework
+- **Vanilla CSS** — Custom properties, responsive design
+- **Google Fonts** — Inter + Playfair Display
+- **AI-Generated Images** — Seasonal hero photography
 
-## Deploy on Vercel
+## 📱 Responsive Breakpoints
+| Breakpoint | Layout |
+|---|---|
+| > 900px | Side-by-side: Notes panel + Calendar grid |
+| 600–900px | Stacked: Grid on top, Notes below |
+| < 600px | Compact: Smaller typography, tighter spacing |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT
